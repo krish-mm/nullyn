@@ -379,7 +379,30 @@
     }
     .wait h2 { max-width: none; margin-inline: auto; }
     .wait .section-intro { margin-inline: auto; }
-    .wait .btn { margin-top: 28px; }
+    .wait .ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .wait .contact-email {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .wait .contact-email a {
+      color: var(--text);
+      text-underline-offset: 3px;
+    }
+    .wait .contact-email a:hover { color: var(--primary); }
+    @media (max-width: 700px) {
+      .wait .ctas { flex-direction: column; align-items: stretch; }
+      .wait .ctas .btn { width: 100%; }
+      .wait .contact-sep { display: none; }
+      .wait .contact-email a:last-child { display: block; margin-top: 8px; }
+    }
     .access-line {
       margin-top: 22px;
       font-size: 18px;
@@ -985,11 +1008,12 @@
           <p class="kicker">Investors and pilots</p>
           <h2>Request the deck.</h2>
           <p class="section-intro">If you are looking at Nullyn AI, we can share the investor deck and the full whitepaper draft under NDA. If you mix live sound and want to try the laptop prototype, use the same address.</p>
-          <div class="ctas" id="early-access" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
-            <a class="btn btn-primary" href="/setup/">Try the v1 prototype</a>
+          <div class="ctas" id="early-access">
+            <a class="btn btn-primary" href="mailto:invest@nullyn.ai?subject=Nullyn%20AI%20investor%20deck%20request&amp;body=Name%3A%0AFirm%3A%0AWhat%20you%27re%20interested%20in%3A%0A">Request the deck</a>
+            <a class="btn btn-ghost" href="/setup/">Try the v1 prototype</a>
             <a class="btn btn-ghost" href="https://github.com/krish-mm/nullyn-ai-defeedback" rel="noopener noreferrer">Collaborate on GitHub</a>
           </div>
-          <p class="note" style="margin-top:14px;">Investor contact details are coming soon.</p>
+          <p class="contact-email">or email <a href="mailto:invest@nullyn.ai?subject=Nullyn%20AI%20investor%20deck%20request&amp;body=Name%3A%0AFirm%3A%0AWhat%20you%27re%20interested%20in%3A%0A">invest@nullyn.ai</a><span class="contact-sep"> &middot; </span><a href="mailto:invest@nullyn.ai?subject=Nullyn%20AI%20prototype%20tester">Ask about the prototype</a></p>
         </div>
       </div>
     </section>
